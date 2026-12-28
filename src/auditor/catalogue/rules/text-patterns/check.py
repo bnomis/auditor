@@ -22,7 +22,8 @@ ATTRIBUTE_ACCESS = re.compile(r'([a-zA-Z_]\w*)\.(_[a-zA-Z]\w*)')
 
 
 def is_stdlib_public_access_only(line: str) -> bool:
-    """Return True when every `obj._attr` on the line is documented public stdlib API."""  # auditme: accept[leading-underscore-attribute-access] prose about the rule, not a use
+    # auditme: accept[leading-underscore-attribute-access] prose about the rule, not a use
+    """Return True when every `obj._attr` on the line is documented public stdlib API."""
     return all(
         attr in STDLIB_PUBLIC_UNDERSCORE_ATTRIBUTES or f'{obj}.{attr}' in STDLIB_PUBLIC_UNDERSCORE_QUALIFIED for obj, attr in ATTRIBUTE_ACCESS.findall(line)
     )

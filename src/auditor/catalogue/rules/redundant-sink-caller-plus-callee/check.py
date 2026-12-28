@@ -131,7 +131,8 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
                 found_redundant = False
                 for helper_line, helper_callee, targets in helper_calls:
                     if helper_line <= sink_line:
-                        continue  # only forward-direction redundancy
+                        # only forward-direction redundancy
+                        continue
                     # sorted by resolve_helper, not set order: several modules can
                     # define a function with the same short name, the loop breaks
                     # on the first match, and set iteration follows string

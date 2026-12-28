@@ -26,13 +26,16 @@ TEST_TREES = ('src/tests', 'tests')
 class TestRef:
     """One test function that reaches a package function."""
 
-    id: str  # 'src/tests/test_mod.py::test_load'
+    # 'src/tests/test_mod.py::test_load'
+    id: str
     path: str
     start: int
     end: int
     route: typing.Literal['direct', 'caller']
-    via: str | None  # 'caller' only: id of the package function the test calls
-    property: bool  # decorated with hypothesis `given`
+    # 'caller' only: id of the package function the test calls
+    via: str | None
+    # decorated with hypothesis `given`
+    property: bool
 
 
 @dataclasses.dataclass(frozen=True)
@@ -195,15 +198,21 @@ class TestIndex:
     __test__ = False
 
     root: pathlib.Path
-    sites: dict[str, auditor.api.candidates.Site]  # by dotted qualname
-    direct: dict[str, list[str]]  # qualname -> sorted resolved callees
+    # by dotted qualname
+    sites: dict[str, auditor.api.candidates.Site]
+    # qualname -> sorted resolved callees
+    direct: dict[str, list[str]]
     tests: list[ParsedFile]
     conftests: dict[pathlib.Path, ParsedFile]
-    reached: dict[str, dict[str, tuple[ast.FunctionDef | ast.AsyncFunctionDef, set[str]]]]  # test file rel -> test name -> (node, directly reached)
+    # test file rel -> test name -> (node, directly reached)
+    reached: dict[str, dict[str, tuple[ast.FunctionDef | ast.AsyncFunctionDef, set[str]]]]
     by_id: dict[str, auditor.api.candidates.Site]
-    sources: dict[str, ParsedFile]  # package modules by dotted name
-    aliases: dict[str, str] = dataclasses.field(default_factory=dict)  # re-export `module.name` -> target qualname
-    tree_roots: list[pathlib.Path] = dataclasses.field(default_factory=list)  # the directories tests are read from
+    # package modules by dotted name
+    sources: dict[str, ParsedFile]
+    # re-export `module.name` -> target qualname
+    aliases: dict[str, str] = dataclasses.field(default_factory=dict)
+    # the directories tests are read from
+    tree_roots: list[pathlib.Path] = dataclasses.field(default_factory=list)
 
     def refs(self, depth: int) -> dict[str, tuple[TestRef, ...]]:
         """Map each package function id to the tests that reach it, sorted by id."""

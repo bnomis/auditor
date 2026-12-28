@@ -52,7 +52,8 @@ def test_the_sweep_reads_each_catalogue_rule_file_once_by_its_path(project, caps
 REPO = auditor.rulesrepo.load(CATALOGUE)
 PLAN = auditor.sweep.repo_plan(REPO)
 RULE_IDS = REPO.rule_ids()
-CHECKS_DIR = CATALOGUE.parent  # src/auditor
+# src/auditor
+CHECKS_DIR = CATALOGUE.parent
 
 
 def test_the_spec_signature_check_runs_once_per_sweep_not_once_per_root() -> None:

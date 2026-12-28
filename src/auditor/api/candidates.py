@@ -25,13 +25,17 @@ import auditor.surface
 class Candidate:
     """One site a question applies to."""
 
-    question: str  # e.g. 'A4'
-    id: str  # '<repo-relative path>::<qualname>'; the A17 lister uses the path alone, one candidate per `__init__.py`
+    # e.g. 'A4'
+    question: str
+    # '<repo-relative path>::<qualname>'; the A17 lister uses the path alone, one candidate per `__init__.py`
+    id: str
     path: str
     start: int
     end: int
-    payload: dict[str, typing.Any]  # question-specific; A4: raises, callees, unresolved
-    hash: str  # sha256 hex over the candidate's source and its callees' source
+    # question-specific; A4: raises, callees, unresolved
+    payload: dict[str, typing.Any]
+    # sha256 hex over the candidate's source and its callees' source
+    hash: str
 
 
 def read_test_files(scope: pathlib.Path, names: collections.abc.Iterable[str]) -> list[bytes]:
@@ -57,10 +61,12 @@ class Site:
     """One function or method a root defines, with where it lives."""
 
     module: str
-    qualname: str  # dotted, as the resolver knows it
+    # dotted, as the resolver knows it
+    qualname: str
     cls: str | None
     node: FunctionNode
-    path: str  # repo-relative
+    # repo-relative
+    path: str
     lines: list[str]
 
     @property
@@ -248,7 +254,8 @@ def capture_hits(scope: pathlib.Path, checks: collections.abc.Sequence[Check]) -
                     roots, _ = auditor.core.cached_roots(scope)
                     for src_root in roots:
                         check(scope, src_root)
-            except Exception as error:  # a check's failure must stop the lister, whatever its type
+            # a check's failure must stop the lister, whatever its type
+            except Exception as error:
                 raise auditor.api.base.PhaseBError(f'check {getattr(check, "__name__", check)!r} failed') from error
             for line in buffer.getvalue().splitlines():
                 record = json.loads(line)

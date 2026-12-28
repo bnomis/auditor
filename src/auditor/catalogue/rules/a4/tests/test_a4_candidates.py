@@ -187,7 +187,8 @@ def test_hash_is_sha256_of_source_then_callee_sources_nul_separated(project: Pro
         return '\n'.join(lines[start - 1 : end])
 
     candidate = list_a4_candidates(root)['src/pkg/mod.py::top']
-    parts = [source(13, 19), source(5, 6), source(9, 10)]  # top, then helper and middle in id order
+    # top, then helper and middle in id order
+    parts = [source(13, 19), source(5, 6), source(9, 10)]
     assert candidate.hash == hashlib.sha256('\0'.join(parts).encode('utf-8')).hexdigest()
 
 

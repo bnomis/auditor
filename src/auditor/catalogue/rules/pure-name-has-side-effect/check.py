@@ -145,4 +145,5 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
                     accepted=bool(accept),
                     accepted_reason=accept,
                 )
-                break  # one finding per function is enough
+                # one finding per function is enough
+                break

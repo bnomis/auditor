@@ -41,7 +41,8 @@ def test_a_grammatical_repeat_is_not_a_hit(project: Builder, run_check: Runner) 
 
 
 def test_a_repeat_in_code_rather_than_prose_is_not_a_hit(project: Builder, run_check: Runner) -> None:
-    """`not not value` repeats a word, but the line is neither comment nor string."""  # auditme: accept[duplicated-word] the duplication is the fixture
+    # auditme: accept[duplicated-word] the duplication is the fixture
+    """`not not value` repeats a word, but the line is neither comment nor string."""
     # auditme: accept[duplicated-word] the duplication is the fixture
     root = project({'src/probe/mod.py': 'def f(value: object) -> bool:\n    return not not value\n'})
     assert run_check(DUPLICATED_WORD, root) == []

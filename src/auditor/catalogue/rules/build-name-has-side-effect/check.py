@@ -29,12 +29,14 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
     if bundled.
     """
     BUILD_SIDE_EFFECTS = auditor.api.SIDE_EFFECT_CALL_NAMES | {
-        'run',  # subprocess.run
+        # subprocess.run
+        'run',
         'check_output',
         'check_call',
         'Popen',
         'now',
-        'utcnow',  # datetime.now / datetime.utcnow
+        # datetime.now / datetime.utcnow
+        'utcnow',
         'time',
         'monotonic',
         'perf_counter',

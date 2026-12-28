@@ -41,7 +41,8 @@ def bare_nonbuiltin_generic_annotation_in_file(rel: str, lines: list[str], tree:
 
     def flag_bare_annotation(ann: ast.AST) -> None:
         if isinstance(ann, ast.Subscript):
-            return  # parametric
+            # parametric
+            return
         full = None
         if isinstance(ann, ast.Attribute):
             full = ast.unparse(ann)

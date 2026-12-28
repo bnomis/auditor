@@ -22,7 +22,8 @@ import auditor.core
 if typing.TYPE_CHECKING:
     import collections.abc
 
-API_VERSION = (1, 0)  # the helper API version this runner serves; a test holds it equal to the helper package's own
+# the helper API version this runner serves; a test holds it equal to the helper package's own
+API_VERSION = (1, 0)
 RULES_PATH_VARIABLE = 'AUDITOR_RULES_PATH'
 MANIFEST = 'auditor-rules.toml'
 
@@ -70,7 +71,8 @@ class RulesRepo:
 
     root: pathlib.Path
     api: tuple[int, int]
-    rules: tuple[Rule, ...]  # sorted by name
+    # sorted by name
+    rules: tuple[Rule, ...]
 
     def rule_ids(self) -> frozenset[str]:
         """Every rule id the repository's checks can emit, plus the runner's own ids."""
@@ -295,9 +297,11 @@ class Identity:
     runner: str
     api: str
     rules_path: str
-    rules_commit: str | None  # None when the repository is not a git work tree
+    # None when the repository is not a git work tree
+    rules_commit: str | None
     rules_dirty: bool
-    rules_digest: str  # sha256 over every tracked file under rules/, in path order
+    # sha256 over every tracked file under rules/, in path order
+    rules_digest: str
 
 
 def run_git(root: pathlib.Path, *args: str) -> str | None:

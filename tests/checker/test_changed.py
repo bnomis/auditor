@@ -447,18 +447,21 @@ def test_reportable_by_suffix_and_dot_directory(parts: list[str], stem: str, dot
     assert not auditor.changed.reportable(f'{prefix}{dot}/{stem}.md')
 
 
-THREE_FUNCTIONS = (
-    'def first():\n'  # 1
-    '    return 1\n'  # 2
-    '\n'  # 3
-    '\n'  # 4
-    'def second():\n'  # 5
-    '    value = 2\n'  # 6
-    '    return value\n'  # 7
-    '\n'  # 8
-    '\n'  # 9
-    'def third():\n'  # 10
-    '    return 3\n'  # 11
+# `first` is lines 1-2, `second` lines 5-7 and `third` lines 10-11.
+THREE_FUNCTIONS = ''.join(
+    (
+        'def first():\n',
+        '    return 1\n',
+        '\n',
+        '\n',
+        'def second():\n',
+        '    value = 2\n',
+        '    return value\n',
+        '\n',
+        '\n',
+        'def third():\n',
+        '    return 3\n',
+    ),
 )
 
 

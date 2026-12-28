@@ -27,13 +27,15 @@ ACCEPT_COMMENT_RE = re.compile(r'#\s*auditme:\s*accept\b(?:\[([a-z0-9-]+)\])?\s*
 # one, and every check that reads AGENTS.md - see the same project N times and
 # would report each of their hits N times. A hit is identified by its whole
 # record, so two genuinely different hits can never collide here.
-EMITTED: set[str] = set()  # auditme: accept[mutable-module-level-exported] process-lifetime state the driver fills and the tests clear
+# auditme: accept[mutable-module-level-exported] process-lifetime state the driver fills and the tests clear
+EMITTED: set[str] = set()
 
 # Files a check could not read this run, mapped to the error text. A check that
 # meets one skips it, so the driver drains this after each check and reports each
 # path as an `unreadable-file` hit instead of letting one vanished file crash
 # the check and hide its other hits.
-UNREADABLE: dict[pathlib.Path, str] = {}  # auditme: accept[mutable-module-level-exported] process-lifetime state the driver drains and the tests clear
+# auditme: accept[mutable-module-level-exported] process-lifetime state the driver drains and the tests clear
+UNREADABLE: dict[pathlib.Path, str] = {}
 
 # Builtin generics that take type parameters: a bare annotation or an empty
 # constructor call of one names the type without its members.
@@ -78,10 +80,12 @@ def describe_error(error: BaseException) -> str:
 
 SOURCE_CACHE: dict[
     tuple[pathlib.Path, int, int], tuple[str | None, ast.Module | None]
-] = {}  # auditme: accept[mutable-module-level-exported] per-run parse cache the driver clears and the tests reset
+    # auditme: accept[mutable-module-level-exported] per-run parse cache the driver clears and the tests reset
+] = {}
 
 
-INDEX_CACHE: dict[tuple[object, ...], object] = {}  # auditme: accept[mutable-module-level-exported] per-run index cache the driver clears and the tests reset
+# auditme: accept[mutable-module-level-exported] per-run index cache the driver clears and the tests reset
+INDEX_CACHE: dict[tuple[object, ...], object] = {}
 
 
 def clear_source_cache() -> None:
@@ -291,7 +295,8 @@ def scan_accepted_lazy_imports(scope: pathlib.Path) -> set[tuple[str, str]]:
     return pairs
 
 
-LITERAL_DISPATCH_TYPE_NAMES = frozenset({'str'})  # extensible via helper below
+# extensible via helper below
+LITERAL_DISPATCH_TYPE_NAMES = frozenset({'str'})
 
 
 # Directories outside `src/` that hold auditable Python. A project's scripts
@@ -337,7 +342,8 @@ class RootsError(SettingsError):
 
 # The current run's `never-accepted` patterns: rules whose accept markers do not
 # count in this project. The driver sets it before the sweep; `emit` reads it.
-NEVER_ACCEPTED: tuple[str, ...] = ()  # auditme: accept[mutable-module-level-exported] per-run setting the driver sets and the tests restore
+# auditme: accept[mutable-module-level-exported] per-run setting the driver sets and the tests restore
+NEVER_ACCEPTED: tuple[str, ...] = ()
 
 
 def is_never_accepted(rule: str, patterns: tuple[str, ...]) -> bool:

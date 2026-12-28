@@ -10,8 +10,10 @@ import auditor.dispatch
 if typing.TYPE_CHECKING:
     import collections.abc
 
-BARE_GENERIC_NAMES = auditor.core.BARE_GENERIC_NAMES  # auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
-is_dunder_all_assignment = auditor.core.is_dunder_all_assignment  # auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
+# auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
+BARE_GENERIC_NAMES = auditor.core.BARE_GENERIC_NAMES
+# auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
+is_dunder_all_assignment = auditor.core.is_dunder_all_assignment
 
 
 def leading_underscore_names(target: ast.AST) -> list[tuple[str, int]]:
@@ -33,14 +35,18 @@ def leading_underscore_names(target: ast.AST) -> list[tuple[str, int]]:
     return out
 
 
-SIDE_EFFECT_CALL_NAMES = auditor.core.SIDE_EFFECT_CALL_NAMES  # auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
-reads_by_module_and_name = auditor.core.reads_by_module_and_name  # auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
-IfChain = auditor.dispatch.IfChain  # auditme: accept[reexport-in-non-init] the API publishes the runner's chain walker under this name
-assert_never_findings = (
-    auditor.dispatch.assert_never_findings
-)  # auditme: accept[reexport-in-non-init] the API publishes the runner's site finder under this name
-extract_string_eq_var = auditor.dispatch.extract_string_eq_var  # auditme: accept[reexport-in-non-init] the API publishes the runner's helper under this name
-if_chain = auditor.dispatch.if_chain  # auditme: accept[reexport-in-non-init] the API publishes the runner's chain walker under this name
+# auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
+SIDE_EFFECT_CALL_NAMES = auditor.core.SIDE_EFFECT_CALL_NAMES
+# auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
+reads_by_module_and_name = auditor.core.reads_by_module_and_name
+# auditme: accept[reexport-in-non-init] the API publishes the runner's chain walker under this name
+IfChain = auditor.dispatch.IfChain
+# auditme: accept[reexport-in-non-init] the API publishes the runner's site finder under this name
+assert_never_findings = auditor.dispatch.assert_never_findings
+# auditme: accept[reexport-in-non-init] the API publishes the runner's helper under this name
+extract_string_eq_var = auditor.dispatch.extract_string_eq_var
+# auditme: accept[reexport-in-non-init] the API publishes the runner's chain walker under this name
+if_chain = auditor.dispatch.if_chain
 
 
 MUTABLE_VALUE_SHAPES: collections.abc.Mapping[type[ast.expr], tuple[str, str]] = types.MappingProxyType(

@@ -56,7 +56,8 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
             if not actual:
                 continue
             if actual & declared:
-                continue  # intersection non-empty => at least one documented match
+                # intersection non-empty => at least one documented match
+                continue
             # Every actual raise is not in declared list => mismatch
             accept = auditor.api.accept_reason(lines, node.lineno, rule='docstring-raises-mismatch')
             auditor.api.emit(

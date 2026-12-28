@@ -5,9 +5,12 @@ import typing
 import auditor.core
 import auditor.hygiene
 
-accepted_lazy_imports = auditor.core.accepted_lazy_imports  # auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
-cached_per_run = auditor.core.cached_per_run  # auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
-ruff_executable = auditor.hygiene.ruff_executable  # auditme: accept[reexport-in-non-init] the API publishes the runner helper under this name
+# auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
+accepted_lazy_imports = auditor.core.accepted_lazy_imports
+# auditme: accept[reexport-in-non-init] the API publishes the core helper under this name
+cached_per_run = auditor.core.cached_per_run
+# auditme: accept[reexport-in-non-init] the API publishes the runner helper under this name
+ruff_executable = auditor.hygiene.ruff_executable
 
 
 def declared_root_modules() -> frozenset[str]:

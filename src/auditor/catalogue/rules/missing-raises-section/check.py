@@ -65,7 +65,8 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
                 if not isinstance(inner, ast.Raise):
                     continue
                 if inner.exc is None:
-                    continue  # bare `raise` re-raise
+                    # bare `raise` re-raise
+                    continue
                 target = inner.exc.func if isinstance(inner.exc, ast.Call) else inner.exc
                 if isinstance(target, ast.Name):
                     # a re-raise of a caught variable is `raise exc_var` - Name without Call
@@ -79,7 +80,8 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
                 if not name.endswith('Error'):
                     continue
                 if name in auditor.api.STDLIB_ERRORS:
-                    continue  # stdlib raises are covered by the layer-stdlib check
+                    # stdlib raises are covered by the layer-stdlib check
+                    continue
                 lineage = auditor.api.class_lineage(name, parents)
                 if any(auditor.api.level_catches(level, lineage) for level in levels):
                     continue

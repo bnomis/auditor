@@ -6,7 +6,9 @@ import auditor.surface
 SINK_TOKENS = ('dump', 'emit', 'flush', 'log', 'persist', 'publish', 'register', 'save', 'upload', 'write')
 
 # The site finders live in the runner, where the Phase B A17 lister reads them too.
-empty_init_sites = auditor.surface.empty_init_sites  # auditme: accept[reexport-in-non-init] the API publishes the runner's site finder under this name
-migration_shim_sites = auditor.surface.migration_shim_sites  # auditme: accept[reexport-in-non-init] the API publishes the runner's site finder under this name
+# auditme: accept[reexport-in-non-init] the API publishes the runner's site finder under this name
+empty_init_sites = auditor.surface.empty_init_sites
+# auditme: accept[reexport-in-non-init] the API publishes the runner's site finder under this name
+migration_shim_sites = auditor.surface.migration_shim_sites
 
 __all__ = ['SINK_TOKENS', 'empty_init_sites', 'migration_shim_sites']

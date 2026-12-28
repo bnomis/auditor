@@ -28,11 +28,14 @@ OPTION_RE = re.compile(r'^--[A-Za-z][\w-]*$')
 class DocSection:
     """A markdown section: a heading to the next heading of any level, outside fences."""
 
-    doc: str  # repo-relative path
-    heading_path: str  # enclosing headings' titles joined by ' > ', '#2' on a repeat
+    # repo-relative path
+    doc: str
+    # enclosing headings' titles joined by ' > ', '#2' on a repeat
+    heading_path: str
     start: int
     end: int
-    names: list[tuple[int, str]]  # (line, token) per code-shaped name, in line order
+    # (line, token) per code-shaped name, in line order
+    names: list[tuple[int, str]]
 
 
 def code_shaped(token: str) -> str | None:
@@ -89,9 +92,11 @@ def read_sections(path: pathlib.Path, root: pathlib.Path) -> list[DocSection]:
         raise auditor.api.base.PhaseBError(f'cannot read {path}') from error
     doc = path.relative_to(root).as_posix()
     lines = text.splitlines()
-    stack: list[tuple[int, str]] = []  # (level, title) of the enclosing headings
+    # (level, title) of the enclosing headings
+    stack: list[tuple[int, str]] = []
     seen: dict[str, int] = {}
-    raw: list[tuple[str, int, list[tuple[int, str]], bool]] = []  # path, start, names, under API
+    # path, start, names, under API
+    raw: list[tuple[str, int, list[tuple[int, str]], bool]] = []
     in_fence = False
     for number, line in enumerate(lines, start=1):
         if FENCE_RE.match(line):
@@ -139,7 +144,8 @@ class DocTarget:
     """What a name resolves to; kind is function, class, method, field, setting, option, file or directory."""
 
     kind: str
-    id: str  # 'path::qualname', or 'path' for a file or directory
+    # 'path::qualname', or 'path' for a file or directory
+    id: str
     path: str
     start: int
     end: int
@@ -152,7 +158,8 @@ class ClassInfo:
     target: DocTarget
     bases: list[str]
     members: dict[str, DocTarget]
-    field_types: dict[str, list[str]]  # field name -> class names its annotation mentions
+    # field name -> class names its annotation mentions
+    field_types: dict[str, list[str]]
 
 
 @dataclasses.dataclass(frozen=True)

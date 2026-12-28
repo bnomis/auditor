@@ -8,7 +8,9 @@ from auditor.api.base import (
     API_VERSION,
     PhaseBError,
 )
-from auditor.api.calls import (  # auditme: accept[migration-shim-consumer] the API's home for two runner helpers
+
+# auditme: accept[migration-shim-consumer] the API's home for two runner helpers
+from auditor.api.calls import (
     SINK_TOKENS,
     empty_init_sites,
     migration_shim_sites,
@@ -53,13 +55,17 @@ from auditor.api.docrefs import (
     read_sections,
     tracked_files,
 )
-from auditor.api.docs import (  # auditme: accept[migration-shim-consumer] the API's home for the runner's document helpers
+
+# auditme: accept[migration-shim-consumer] the API's home for the runner's document helpers
+from auditor.api.docs import (
     CLASS_LINE_RE,
     DEF_LINE_RE,
     SPEC_SKIP_PARTS,
     spec_markdown_files,
 )
-from auditor.api.errors import (  # auditme: accept[migration-shim-consumer] the API's home for the runner's error-handling helpers
+
+# auditme: accept[migration-shim-consumer] the API's home for the runner's error-handling helpers
+from auditor.api.errors import (
     BARE_HANDLER_MARK,
     BROAD_HANDLER_NAMES,
     ERRORS_MODULE_NAMES,
@@ -87,7 +93,9 @@ from auditor.api.errors import (  # auditme: accept[migration-shim-consumer] the
     tuple_constants,
     wrong_level_broad_except_sites,
 )
-from auditor.api.flow import (  # auditme: accept[migration-shim-consumer] the API's home for two core helpers
+
+# auditme: accept[migration-shim-consumer] the API's home for two core helpers
+from auditor.api.flow import (
     BARE_GENERIC_NAMES,
     MUTABLE_CONSTRUCTORS,
     MUTABLE_VALUE_SHAPES,
@@ -102,7 +110,9 @@ from auditor.api.flow import (  # auditme: accept[migration-shim-consumer] the A
     mutable_value_shape,
     reads_by_module_and_name,
 )
-from auditor.api.project import (  # auditme: accept[migration-shim-consumer] the API's home for two core helpers
+
+# auditme: accept[migration-shim-consumer] the API's home for two core helpers
+from auditor.api.project import (
     accepted_lazy_imports,
     cached_per_run,
     declared_root_modules,

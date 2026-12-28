@@ -23,7 +23,8 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
         return
     # First pass: enumerate all CLI run_* entries and whether they wrap
     # something in a top-level try/except.
-    entries: list[tuple[str, int, str, bool]] = []  # (path, lineno, fname, has_outer_try)
+    # (path, lineno, fname, has_outer_try)
+    entries: list[tuple[str, int, str, bool]] = []
     for path in sorted(cli_dir.rglob('*.py')):
         if path.name == '__init__.py':
             continue

@@ -86,7 +86,8 @@ def maybe_emit_layering(
     if imported_pkg not in rank:
         return
     if rank[imported_pkg] <= rank[importer_pkg]:
-        return  # downward or equal; fine
+        # downward or equal; fine
+        return
     if (importer_pkg, imported_pkg) in accepted:
         return
     accept = auditor.api.accept_reason(lines, lineno, rule='layering-violation')
@@ -107,7 +108,8 @@ def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:
     if not layer_order:
         return
     rank = {pkg: i for i, pkg in enumerate(layer_order)}
-    package_root_name = src_root.name  # e.g. 'pkg'
+    # e.g. 'pkg'
+    package_root_name = src_root.name
 
     for path in auditor.api.all_py_files(src_root):
         rel = auditor.api.relpath(path, scope)

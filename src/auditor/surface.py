@@ -94,7 +94,8 @@ def migration_shim_sites(src_root: pathlib.Path) -> list[tuple[pathlib.Path, int
             sym = value.attr
             for tgt in targets:
                 if isinstance(tgt, ast.Name) and tgt.id == sym:
-                    canonical_mod = rhs.rsplit('.', 1)[0]  # everything before the symbol
+                    # everything before the symbol
+                    canonical_mod = rhs.rsplit('.', 1)[0]
                     shims[shim_mod].add((sym, canonical_mod))
 
     sites: list[tuple[pathlib.Path, int, str, str]] = []

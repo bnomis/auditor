@@ -123,7 +123,8 @@ def changed_hunks(repo_root: pathlib.Path, base: str) -> dict[str, list[tuple[in
     lines = git_lines(repo_root, 'diff', '-U0', '--no-color', '--no-ext-diff', '--diff-filter=d', merge_base)
     hunks: dict[str, list[tuple[int, int]]] = {}
     current: list[tuple[int, int]] | None = None
-    body_left = 0  # lines of the current hunk's body still to skip, so a body line that reads `+++ ` is not a header
+    # lines of the current hunk's body still to skip, so a body line that reads `+++ ` is not a header
+    body_left = 0
     for line in lines:
         if body_left:
             body_left -= 1

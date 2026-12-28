@@ -42,7 +42,8 @@ def walk_chain(stmt: ast.If, var_name: str) -> bool:
             orelse = nxt.orelse
         else:
             return branch_overrides(orelse, var_name)
-    return False  # no else branch => init might be read on that path
+    # no else branch => init might be read on that path
+    return False
 
 
 def check(scope: pathlib.Path, src_root: pathlib.Path) -> None:

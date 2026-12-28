@@ -14,14 +14,18 @@ import json
 import typing
 
 import auditor.api.base
+
+# auditme: accept[from-import] the package init imports this module while `auditor.phaseb` is not yet bound on `auditme`, so a qualified path fails at import
 from auditor.api.candidates import (
     DEFAULT_DEPTH,
     Candidate,
-)  # auditme: accept[from-import] the package init imports this module while `auditor.phaseb` is not yet bound on `auditme`, so a qualified path fails at import
+)
+
+# auditme: accept[from-import] the package init imports this module while `auditor.phaseb` is not yet bound on `auditme`, so a qualified path fails at import
 from auditor.phaseb.candidates import (
     Verdict,
     question_kinds,
-)  # auditme: accept[from-import] the package init imports this module while `auditor.phaseb` is not yet bound on `auditme`, so a qualified path fails at import
+)
 
 if typing.TYPE_CHECKING:
     import pathlib

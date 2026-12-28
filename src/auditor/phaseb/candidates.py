@@ -17,12 +17,16 @@ class Verdict:
 
     question: str
     id: str
-    hash: str  # the candidate hash it was judged against
+    # the candidate hash it was judged against
+    hash: str
     brief_version: int
-    findings: dict[str, list[str]]  # one list per registered kind
+    # one list per registered kind
+    findings: dict[str, list[str]]
     reason: str
-    judged: str  # ISO date
-    dismissed: str | None = None  # 'YYYY-MM-DD: <reason>' once the operator dismisses it
+    # ISO date
+    judged: str
+    # 'YYYY-MM-DD: <reason>' once the operator dismisses it
+    dismissed: str | None = None
 
     @property
     def flagged(self) -> bool:
@@ -168,7 +172,8 @@ def question_kinds(question: str) -> tuple[str, ...]:
     Raises:
         PhaseBError: question has no registered lister.
     """
-    registered(question)  # auditme: accept[discarded-tuple-return] called only for the PhaseBError it raises on an unknown question
+    # auditme: accept[discarded-tuple-return] called only for the PhaseBError it raises on an unknown question
+    registered(question)
     return KINDS[question]
 
 
