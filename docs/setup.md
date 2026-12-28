@@ -197,7 +197,9 @@ pre-commit run auditme-all --hook-stage manual --all-files
 - **Hits:** it files one `TODO.md` item with the dated count by rule, and leaves
   the push stage and CI alone. Fix or accept every hit, then enable both.
 
-A hit is accepted with a comment on its line or the line above:
+A hit is accepted with a comment on its line or the line above; where the
+`end-of-line-comment` rule runs, a comment after code is a hit of its own, so
+use the line above:
 
 ```python
 # auditme: accept[<rule>] <reason>

@@ -300,7 +300,7 @@ If there are findings: `/taskdev agents/audit-reviews/review-N.md`. If none: tel
 
 The script treats a hit as `accepted: true` only when one of these exists:
 
-1. **Inline comment** on the hit line or the preceding line, optionally scoped to a single rule:
+1. **Inline comment** on the hit line or the preceding line, optionally scoped to a single rule. Write it on the preceding line: where the `end-of-line-comment` rule runs, a marker after code is a hit of its own.
    - `# auditme: accept[<rule-name>] <reason>` - answers for that rule only
    - `# auditme: accept <reason>` - answers for every rule that fires on the line
    - several markers on one line each answer for their own rule: `# auditme: accept[rule-a] <reason>  # auditme: accept[rule-b] <reason>`, each reason ending where the next marker begins

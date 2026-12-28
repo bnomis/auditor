@@ -164,7 +164,9 @@ def other(path):
 ```
 
 The marker matches `# auditme: accept[<rule>] <reason>` anywhere on the line,
-so it can follow code or a `# noqa`. A few rules (`from-import`,
+so it can follow code or a `# noqa`. Where the `end-of-line-comment` rule
+runs, a marker that follows code is a hit of its own, so put the marker on
+the line above. A few rules (`from-import`,
 `except-interpolation`, `spec-api-signature-drift`) also take a marker on any
 line of a statement that spans several lines.
 
@@ -367,6 +369,7 @@ nested in a function, which comes from an AST check.
 | `typing-deprecated-alias` | A `typing` alias deprecated by PEP 585, such as `typing.Sequence` |
 | `duplicated-word` | A word repeated in a comment or string ("the the") |
 | `argparse-call-layout` | A call to `ArgumentParser`, `add_argument`, `add_parser`, `add_subparsers`, `add_argument_group` or `add_mutually_exclusive_group` with arguments and no trailing comma after the last, so `ruff format` keeps it on one line (variant: the name called) |
+| `end-of-line-comment` | A comment after code on its line, rather than on its own line above it; a pragma (`noqa`, `type:`, `pragma:`, `fmt:`, `pyright:`) is not flagged, a trailing `# auditme: accept[...]` is (variant: `accept-marker` or `comment`) |
 
 ### Project-level checks
 

@@ -1,0 +1,3 @@
+kind = "check"
+title = "A comment at the end of a code line"
+emits = ["end-of-line-comment"]
