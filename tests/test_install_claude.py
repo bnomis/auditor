@@ -90,10 +90,18 @@ def test_the_real_installer_links_the_files_and_registers_the_hook(tmp_path):
         pytest.skip('uvx not installed')
     home = tmp_path / 'home'
     home.mkdir()
-    env = {**os.environ, 'HOME': str(home), 'UV_OFFLINE': '1'}
+
+    # Keep uv on the real cache: a HOME in tmp_path would also move the cache
+    # there, leaving the offline build of this repository nothing to read.
+    cache = subprocess.run(['uv', 'cache', 'dir'], capture_output=True, text=True, check=True).stdout.strip()
+    env = {**os.environ, 'HOME': str(home), 'UV_OFFLINE': '1', 'UV_CACHE_DIR': cache}
     result = subprocess.run(['bash', str(WRAPPER)], env=env, capture_output=True, text=True, check=False)
-    if result.returncode != 0 and 'offline' in (result.stdout + result.stderr).lower():
-        pytest.skip('the pinned installer is not in the uv cache and the test runs with no network')
+
+    # uv words an offline miss as "--offline" for a git fetch and "network was
+    # disabled" for a registry package; either means the cache lacks something.
+    output = (result.stdout + result.stderr).lower()
+    if result.returncode != 0 and ('offline' in output or 'network was disabled' in output):
+        pytest.skip('the pinned installer or a build dependency is not in the uv cache and the test runs with no network')
     assert result.returncode == 0, result.stderr
     claude = home / '.claude'
     assert (claude / 'hooks' / 'auditme-stop.sh').resolve() == (REPO / 'claude' / 'hooks' / 'auditme-stop.sh').resolve()
