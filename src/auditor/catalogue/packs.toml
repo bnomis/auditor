@@ -36,7 +36,7 @@ rules = ["a13", "a20", "a21", "a23", "a25", "a5", "a6", "a7", "a8", "a9", "build
 
 [packs.style-and-naming]
 description = "Naming, ordering, annotations, comments and formatting"
-rules = ["a10", "bare-nonbuiltin-generic-annotation", "bare-parametric-annotation", "duplicated-word", "leading-underscore-binding", "legacy-formatting-percent", "non-alphabetical-dict-keys", "non-alphabetical-literal", "phase-section-doc-reference", "ruff", "s1", "s2", "s3", "std-alphabetical-ordering", "std-comments", "std-data-structures", "std-naming", "std-no-leading-underscores", "std-string-formatting", "std-type-annotations", "text-patterns", "typing-deprecated-alias", "underscore-forloop-target-read", "underscore-unpack-target-read"]
+rules = ["a10", "argparse-call-layout", "bare-nonbuiltin-generic-annotation", "bare-parametric-annotation", "duplicated-word", "leading-underscore-binding", "legacy-formatting-percent", "non-alphabetical-dict-keys", "non-alphabetical-literal", "phase-section-doc-reference", "ruff", "s1", "s2", "s3", "std-alphabetical-ordering", "std-comments", "std-data-structures", "std-naming", "std-no-leading-underscores", "std-string-formatting", "std-type-annotations", "text-patterns", "typing-deprecated-alias", "underscore-forloop-target-read", "underscore-unpack-target-read"]
 
 [packs.testing]
 description = "Test coverage and balance"

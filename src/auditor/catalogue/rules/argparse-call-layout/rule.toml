@@ -1,0 +1,3 @@
+kind = "check"
+title = "An argparse call with its arguments on one line"
+emits = ["argparse-call-layout"]

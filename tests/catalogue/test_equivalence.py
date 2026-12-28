@@ -8,6 +8,11 @@ must return the same hits for the same test and call.
 Each line of the baseline is one call: the test's name with its parameters
 (its node id without the file), the call's number within the test, and its
 hits as `[accepted, evidence, line, path, rule, variant]`.
+
+The baseline is the record of the move, so it is never extended. A test
+written after the move, such as a new rule's, has no baseline and is left to
+its own assertions; every test the baseline names must still make exactly its
+recorded calls.
 """
 
 import json
@@ -64,6 +69,7 @@ def recorded(tmp_path_factory: pytest.TempPathFactory) -> list[str]:
 def test_every_rule_test_call_gives_the_baseline_hits(recorded: list[str]) -> None:
     baseline = baseline_calls()
     missing = [call for call in baseline if call not in recorded]
-    extra = [call for call in recorded if call not in baseline]
+    baseline_tests = {json.loads(call)['test'] for call in baseline}
+    extra = [call for call in recorded if call not in baseline and json.loads(call)['test'] in baseline_tests]
     assert not missing, f'calls whose hits changed or that no test makes now: {[json.loads(call)["test"] for call in missing][:10]}'
     assert not extra, f'calls with no baseline: {[json.loads(call)["test"] for call in extra][:10]}'

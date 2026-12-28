@@ -187,7 +187,9 @@ def run_check(label: str, check: Check, scope: pathlib.Path, root: pathlib.Path)
 
 
 def main(argv: collections.abc.Sequence[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog='auditor check')
+    parser = argparse.ArgumentParser(
+        prog='auditor check',
+    )
     parser.add_argument(
         'scope',
         type=pathlib.Path,

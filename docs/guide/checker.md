@@ -366,6 +366,7 @@ nested in a function, which comes from an AST check.
 | `bare-nonbuiltin-generic-annotation` | A parameterisable non-builtin class (`collections.deque`, `queue.Queue`, ...) annotated without its parameter |
 | `typing-deprecated-alias` | A `typing` alias deprecated by PEP 585, such as `typing.Sequence` |
 | `duplicated-word` | A word repeated in a comment or string ("the the") |
+| `argparse-call-layout` | A call to `ArgumentParser`, `add_argument`, `add_parser`, `add_subparsers`, `add_argument_group` or `add_mutually_exclusive_group` with arguments and no trailing comma after the last, so `ruff format` keeps it on one line (variant: the name called) |
 
 ### Project-level checks
 
